@@ -1,0 +1,12 @@
+{
+  "skill": "temas-marketing",
+  "titulo": "Temas de marketing educativo",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "frequencia", "tipo": "single", "rotulo": "Quantos posts por semana?", "opcoes": [["1", "1"], ["2", "2"], ["3", "3"]], "padrao": "2"},
+    {"id": "dias", "tipo": "texto", "rotulo": "Dias da semana para postar (ex.: ter,qui)", "padrao": "ter,qui"},
+    {"id": "pilares", "tipo": "multi", "rotulo": "Pilares de interesse", "opcoes": [["prevencao", "Prevenção e higiene"], ["dor-urgencia", "Dor e urgências"], ["procedimentos", "Entenda o procedimento"], ["estetica-funcao", "Estética e função"], ["gengiva", "Gengiva e periodontia"], ["crianca", "Saúde bucal infantil"], ["saude-geral", "Boca e saúde geral"], ["lesoes", "Lesões e sinais de alerta"], ["mitos", "Mitos e verdades"], ["consultorio", "Consultório e cuidado"]]},
+    {"id": "registro_usados", "tipo": "single", "rotulo": "Guardar a lista de temas já usados?", "opcoes": [["drive", "No Google Drive"], ["pasta", "Na pasta do computador"], ["nenhum", "Não guardar"]]}
+  ],
+  "perfil_profissional": ["nome", "registro", "especialidade"]
+}

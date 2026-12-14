@@ -1,0 +1,18 @@
+{
+  "skill": "evolucoes-clinicas",
+  "titulo": "Evoluções clínicas",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "estilo", "tipo": "single", "rotulo": "Qual estilo de evolução?",
+     "opcoes": [["A", "SUB. / OBJ. / COND."], ["B", "SOAP"], ["C", "Narrativo"], ["D", "Descrever ou colar o modelo que eu já uso"]]},
+    {"id": "tipos", "tipo": "multi", "rotulo": "Títulos de atendimento no início da evolução",
+     "opcoes": [["primeira", "Primeira consulta"], ["retorno", "Retorno"], ["procedimento", "Procedimento"], ["urgencia", "Urgência"], ["outro", "Outro (o que houve)"]]},
+    {"id": "cabecalho", "tipo": "single", "rotulo": "Meu sistema já identifica o paciente?",
+     "opcoes": [["sim", "Sim: sem nome, idade ou data no texto"], ["nao", "Não: incluir nome e data no texto"]]},
+    {"id": "lembretes", "tipo": "single", "rotulo": "Lembrar itens esquecidos na revisão?", "opcoes": [["sim", "Sim"], ["nao", "Não"]], "padrao": "sim"},
+    {"id": "destino", "tipo": "single", "rotulo": "Onde registrar as evoluções?",
+     "opcoes": [["drive", "Pasta no Google Drive"], ["pc", "Pasta no computador"], ["colar", "Só copiar e colar"], ["sistema", "Enviar para o meu sistema"]]},
+    {"id": "sistema", "tipo": "texto", "rotulo": "Qual sistema de prontuário você usa? Como o texto entra (campo único ou por bloco) e em que formato? (opcional)"},
+    {"id": "historico", "tipo": "single", "rotulo": "Ver o histórico do paciente antes da consulta?", "opcoes": [["sim", "Sim"], ["nao", "Não"]], "padrao": "sim"}
+  ]
+}

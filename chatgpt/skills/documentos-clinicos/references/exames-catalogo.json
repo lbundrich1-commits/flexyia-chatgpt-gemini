@@ -1,0 +1,28 @@
+{
+  "versao": "0.1-rascunho",
+  "aviso": "A escolha dos exames é um processo individualizado, paciente a paciente, baseado nas necessidades específicas de cada caso. Estes blocos são atalhos de pedido, não protocolos.",
+  "fontes": [
+    {"id": "sbc2024", "texto": "Diretriz de Avaliação Cardiovascular Perioperatória da Sociedade Brasileira de Cardiologia, 2024: indicação de exames individualizada por história, comorbidades e porte da cirurgia; sem exames de rotina em assintomáticos de baixo risco.", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12094288/"},
+    {"id": "unip", "texto": "TCC UNIP: na prática odontológica são comuns hemograma, coagulograma, glicemia em jejum e hemoglobina glicada.", "url": "https://repositorio.unip.br/wp-content/uploads/tainacan-items/99630/222306/TCC-Brenda-Santos-Carvalho.pdf"},
+    {"id": "rsbo", "texto": "Revisão RSBO v8n2: hemograma, coagulograma (TT, TTPa, INR) e glicemia são frequentemente solicitados, sobretudo em idosos.", "url": "https://revodonto.bvsalud.org/pdf/rsbo/v8n2/a13v8n2.pdf"},
+    {"id": "autor", "texto": "Seleção de exames definida pelo autor da biblioteca (cirurgião-dentista). Descrições curtas a revisar.", "url": ""}
+  ],
+  "exames": {
+    "hemograma": {"nome_pedido": "Hemograma completo", "descricao": "Avalia glóbulos vermelhos, glóbulos brancos e plaquetas.", "fonte": ["unip", "rsbo", "autor"]},
+    "leucograma": {"nome_pedido": "Leucograma", "descricao": "Contagem e tipos dos glóbulos brancos.", "fonte": ["autor"]},
+    "plaquetograma": {"nome_pedido": "Plaquetograma", "descricao": "Contagem das plaquetas.", "fonte": ["autor"]},
+    "coagulograma": {"nome_pedido": "Coagulograma", "descricao": "Avalia a capacidade de coagulação do sangue. Os componentes variam entre laboratórios (costuma incluir TP/INR e TTPa).", "fonte": ["unip", "rsbo", "autor"]},
+    "hba1c": {"nome_pedido": "Hemoglobina glicada (HbA1c)", "descricao": "Reflete a média da glicemia dos últimos meses.", "fonte": ["unip", "autor"]},
+    "creatinina": {"nome_pedido": "Creatinina sérica", "descricao": "Avalia a função dos rins.", "fonte": ["autor"]},
+    "tgo": {"nome_pedido": "TGO (AST)", "descricao": "Enzima do fígado, usada na avaliação da função hepática.", "fonte": ["autor"]},
+    "tgp": {"nome_pedido": "TGP (ALT)", "descricao": "Enzima do fígado, usada na avaliação da função hepática.", "fonte": ["autor"]},
+    "ggt": {"nome_pedido": "Gama-GT (GGT)", "descricao": "Enzima do fígado e das vias biliares.", "fonte": ["autor"]},
+    "fa": {"nome_pedido": "Fosfatase alcalina", "descricao": "Enzima do fígado, das vias biliares e dos ossos.", "fonte": ["autor"]}
+  },
+  "blocos": [
+    {"id": "preop-basico", "titulo": "Pré-operatório, básico", "exames": ["hemograma", "leucograma", "plaquetograma", "coagulograma", "hba1c"]},
+    {"id": "funcao-renal", "titulo": "Função renal", "exames": ["creatinina"]},
+    {"id": "funcao-hepatica", "titulo": "Função hepática", "exames": ["tgo", "tgp", "ggt", "fa"]},
+    {"id": "preop-avancado", "titulo": "Pré-operatório, avançado", "inclui": ["preop-basico", "funcao-renal", "funcao-hepatica"]}
+  ]
+}

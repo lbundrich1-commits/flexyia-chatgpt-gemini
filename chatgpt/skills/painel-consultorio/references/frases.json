@@ -1,0 +1,43 @@
+{
+  "documentos-clinicos": {"nome": "Documentos clínicos", "frases": [
+    "Receita para [paciente]: [medicamento, dose, quantidade, posologia]",
+    "Solicitação de exames para [paciente], bloco básico (ou avançado)",
+    "Atestado para [paciente], repouso de [N] dias, finalidade [trabalhista, escolar ou desportiva]",
+    "Declaração de comparecimento / de acompanhante",
+    "Encaminhamento médico ou odontológico para [especialidade]",
+    "Relatório odontológico de [paciente]"]},
+  "conferencia-receitas": {"nome": "Conferência de receitas", "frases": [
+    "Confere a quantidade: [medicamento], [dose], [vezes ao dia], [dias], [quantidade]"]},
+  "evolucoes-clinicas": {"nome": "Evoluções clínicas", "frases": [
+    "Evolução: [ditado do atendimento]",
+    "Histórico de [paciente]",
+    "Troca o estilo para SOAP (ou narrativo, ou SUB./OBJ./COND.)"]},
+  "cartas-pos-operatorias": {"nome": "Cartas pós-operatórias", "frases": [
+    "Carta pós-operatória de [procedimento] para [paciente]",
+    "Tira o item [X] da carta / acrescenta: [texto]",
+    "Manda a versão em texto para o WhatsApp"]},
+  "termos-consentimento": {"nome": "Termos de consentimento", "frases": [
+    "Termo de consentimento de [procedimento] para [paciente], dentes [N]",
+    "Termo de autorização de imagem e dados",
+    "Termo de recusa de tratamento"]},
+  "lembretes-retorno": {"nome": "Lembretes de retorno", "frases": [
+    "Retorno de [paciente], [procedimento] feito hoje",
+    "Mensagem de lembrete para [paciente], consulta dia [data] às [hora]",
+    "Paciente [nome] faltou: mensagem para remarcar"]},
+  "controle-materiais": {"nome": "Controle de materiais", "frases": [
+    "Comprei [N] [item], validade [data]",
+    "Usei [N] [item]",
+    "Como está o estoque? / O que falta comprar? / O que vence?"]},
+  "gestao-clinica-voz": {"nome": "Gestão por voz", "frases": [
+    "Atendi [paciente], [procedimento], [local]",
+    "Recebi [valor] de [paciente] no [forma]",
+    "Gastei [valor] em [coisa]",
+    "Fiz biópsia de [paciente]",
+    "Resumo do dia / Fechar o dia / Quanto ganhei no mês"]},
+  "relatorio-visibilidade": {"nome": "Relatório de visibilidade", "frases": [
+    "Relatório do Instagram do mês",
+    "Como foi o alcance e os seguidores?"]},
+  "temas-marketing": {"nome": "Temas de marketing", "frases": [
+    "Sugira temas de [mês], [N] por semana",
+    "Esse texto pode? [legenda]"]}
+}

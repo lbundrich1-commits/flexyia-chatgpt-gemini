@@ -1,0 +1,20 @@
+{
+  "skill": "documentos-clinicos",
+  "titulo": "Documentos clínicos",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "tipos", "tipo": "multi", "rotulo": "Quais documentos você usa?",
+     "opcoes": [["receita", "Receita simples"], ["especial", "Receita de controle especial (2 vias)"], ["exame", "Solicitação de exames"], ["atestado", "Atestado odontológico (com repouso)"], ["comparecimento", "Declaração de comparecimento"], ["acompanhamento", "Declaração de acompanhamento"], ["encaminhamento", "Encaminhamento médico e odontológico"], ["relatorio", "Relatório"]]},
+    {"id": "modelo", "tipo": "single", "rotulo": "Modelo de layout (vale para todos os documentos)",
+     "opcoes": [["1", "Modelo 1, Clássico: cabeçalho à esquerda, texto limpo, assinatura centralizada"], ["2", "Modelo 2, Elegante: letra serifada, cabeçalho centralizado, endereço no rodapé, assinatura à direita"], ["3", "Modelo 3, Moderno: faixa lateral colorida, título destacado, assinatura à esquerda"]]},
+    {"id": "formato", "tipo": "single", "rotulo": "Formato da receita", "opcoes": [["a4", "A4"], ["a5", "A5 (bloco 15x21 cm)"]]},
+    {"id": "cor", "tipo": "texto", "rotulo": "Cor de destaque do Modelo 3 (opcional)", "padrao": "#1B6E8C"},
+    {"id": "logo", "tipo": "arquivo", "rotulo": "Logo (opcional, PNG ou JPG)"},
+    {"id": "blocos", "tipo": "multi", "rotulo": "Blocos de exames que você quer ver no seletor",
+     "aviso": "A escolha dos exames é um processo individualizado, paciente a paciente, baseado nas necessidades específicas de cada caso.",
+     "opcoes": [["preop-basico", "Pré-operatório, básico"], ["preop-avancado", "Pré-operatório, avançado"], ["funcao-renal", "Função renal"], ["funcao-hepatica", "Função hepática"]]},
+    {"id": "conferencia", "tipo": "single", "rotulo": "Conferência automática das receitas",
+     "opcoes": [["aviso", "Só avisar"], ["confirmar", "Avisar e pedir confirmação antes de gerar"]], "padrao": "confirmar"}
+  ],
+  "perfil_profissional": ["nome", "titulo", "registro", "especialidade", "endereco", "cidade_uf", "contato"]
+}

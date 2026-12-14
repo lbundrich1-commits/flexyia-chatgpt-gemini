@@ -1,0 +1,105 @@
+<title>Seletor de Exames</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: uma coluna para celular. Aviso no topo, blocos, exames avulsos, resumo fixo embaixo. */
+:root{--bg:#F2F6F7;--surface:#FFFFFF;--ink:#13222B;--muted:#586A74;--line:#D6E1E5;--accent:#1B6E8C;--accent-ink:#FFFFFF;--tint:#DCEEF3;--warn-bg:#FBEFD6;--warn:#6B4800}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D1519;--surface:#152026;--ink:#E6EEF1;--muted:#97A9B2;--line:#26353D;--accent:#62B8D8;--accent-ink:#06161C;--tint:#173039;--warn-bg:#33280E;--warn:#F0C36A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1519;--surface:#152026;--ink:#E6EEF1;--muted:#97A9B2;--line:#26353D;--accent:#62B8D8;--accent-ink:#06161C;--tint:#173039;--warn-bg:#33280E;--warn:#F0C36A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;padding-block:16px 150px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+.aviso{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:12px 14px;font-size:14px;margin:12px 0}
+input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+button,input{font:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blocos{display:grid;gap:10px}
+.bloco{text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);cursor:pointer}
+.bloco[aria-pressed="true"]{border-color:var(--accent);background:var(--tint)}
+.bloco b{display:block}.bloco span{color:var(--muted);font-size:13px}
+.lista{display:grid;gap:8px}
+.ex{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ex input{margin-top:4px;width:20px;height:20px;accent-color:var(--accent);flex:none}
+.ex b{display:block;font-size:14.5px}.ex span{color:var(--muted);font-size:13px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.barra .in{max-width:640px;margin:0 auto;display:grid;gap:8px}
+.resumo{font-size:13px;color:var(--muted);max-height:64px;overflow:auto}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:13px 16px;font-weight:600;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.ok{font-size:13px;color:var(--muted);min-height:18px}
+</style>
+<div class="wrap">
+  <h1>Solicitação de exames</h1>
+  <div class="aviso" id="aviso"></div>
+  <label for="pac" style="font-weight:600">Paciente (opcional)</label>
+  <input type="text" id="pac" placeholder="Nome completo" autocomplete="off">
+  <h2>Blocos prontos</h2>
+  <div class="blocos" id="blocos"></div>
+  <h2>Exames avulsos</h2>
+  <div class="lista" id="lista"></div>
+  <h2>Outros exames</h2>
+  <input type="text" id="outros" placeholder="Digite outros exames, separados por vírgula" autocomplete="off">
+</div>
+<div class="barra"><div class="in">
+  <div class="resumo" id="resumo">Nada selecionado.</div>
+  <button class="btn" id="copiar" disabled>Copiar pedido para o Claude</button>
+  <div class="ok" id="ok"></div>
+</div></div>
+<script>
+var CAT = /*CATALOGO*/null;
+(function(){
+  var sel = {};
+  var ex = CAT.exames, bl = CAT.blocos, byId = {};
+  bl.forEach(function(b){byId[b.id]=b;});
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function idsDo(b){var o=[];(b.inclui||[]).forEach(function(i){o=o.concat(idsDo(byId[i]));});return o.concat(b.exames||[]);}
+  document.getElementById('aviso').textContent = CAT.aviso;
+  function render(){
+    var h='';
+    bl.forEach(function(b){
+      var ids=idsDo(b), on=ids.every(function(i){return sel[i];});
+      h+='<button class="bloco" data-b="'+b.id+'" aria-pressed="'+on+'"><b>'+esc(b.titulo)+'</b><span>'+esc(ids.map(function(i){return ex[i].nome_pedido;}).join(', '))+'</span></button>';
+    });
+    document.getElementById('blocos').innerHTML=h;
+    h='';
+    Object.keys(ex).forEach(function(k){
+      h+='<label class="ex"><input type="checkbox" data-e="'+k+'"'+(sel[k]?' checked':'')+'><span><b>'+esc(ex[k].nome_pedido)+'</b><span>'+esc(ex[k].descricao)+'</span></span></label>';
+    });
+    document.getElementById('lista').innerHTML=h;
+    resumo();
+  }
+  function selecionados(){return Object.keys(ex).filter(function(k){return sel[k];});}
+  function outros(){return document.getElementById('outros').value.split(',').map(function(s){return s.trim();}).filter(Boolean);}
+  function blocosCheios(){
+    var cheios=bl.filter(function(b){var ids=idsDo(b);return ids.length&&ids.every(function(i){return sel[i];});});
+    // se um bloco inclui outro, mantém só o maior
+    return cheios.filter(function(b){return !cheios.some(function(o){return o!==b&&(o.inclui||[]).indexOf(b.id)>-1;});});
+  }
+  function resumo(){
+    var s=selecionados(), o=outros(), n=s.length+o.length;
+    document.getElementById('resumo').textContent = n? s.map(function(k){return ex[k].nome_pedido;}).concat(o).join(' · ') : 'Nada selecionado.';
+    document.getElementById('copiar').disabled = !n;
+  }
+  function texto(){
+    var s=selecionados(), o=outros(), pac=document.getElementById('pac').value.trim();
+    var t='Gerar a solicitação de exames em PDF.\n';
+    if(pac) t+='Paciente: '+pac+'\n';
+    var bc=blocosCheios();
+    if(bc.length) t+='Blocos: '+bc.map(function(b){return b.titulo;}).join('; ')+'\n';
+    t+='Exames:\n'+s.map(function(k){return '- '+ex[k].nome_pedido;}).concat(o.map(function(x){return '- '+x;})).join('\n')+'\n';
+    t+='(ids: blocos='+bc.map(function(b){return b.id;}).join(',')+'; exames='+s.join(',')+')';
+    return t;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-b]');
+    if(b){var blk=byId[b.getAttribute('data-b')],ids=idsDo(blk),on=ids.every(function(i){return sel[i];});ids.forEach(function(i){sel[i]=!on;});render();return;}
+  });
+  document.addEventListener('change',function(e){var k=e.target.getAttribute&&e.target.getAttribute('data-e');if(k){sel[k]=e.target.checked;render();}});
+  document.getElementById('outros').addEventListener('input',resumo);
+  document.getElementById('copiar').addEventListener('click',function(){
+    var t=texto(), ok=document.getElementById('ok');
+    function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy');}catch(x){}document.body.removeChild(ta);ok.textContent=r?'Copiado. Cole no chat com o Claude.':'Não foi possível copiar. Selecione o resumo acima.';}
+    try{navigator.clipboard.writeText(t).then(function(){ok.textContent='Copiado. Cole no chat com o Claude.';},fb);}catch(x){fb();}
+  });
+  render();
+})();
+</script>

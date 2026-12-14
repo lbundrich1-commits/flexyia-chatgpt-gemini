@@ -1,0 +1,11 @@
+{
+  "skill": "lembretes-retorno",
+  "titulo": "Lembretes de retorno",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "evitar_fim_de_semana", "tipo": "single", "rotulo": "Retorno que cair em sábado ou domingo", "opcoes": [["true", "Passar para a segunda-feira"], ["false", "Manter a data"]], "padrao": "true"},
+    {"id": "agenda_titulo", "tipo": "single", "rotulo": "Título do evento na agenda", "opcoes": [["generico", "Genérico (Retorno: Nome)"], ["com_motivo", "Com o procedimento"]], "padrao": "generico"},
+    {"id": "intervalos", "tipo": "texto", "rotulo": "Quer mudar algum intervalo padrão? Descreva (ex.: siso 10 dias) (opcional)"}
+  ],
+  "perfil_profissional": ["nome", "contato"]
+}

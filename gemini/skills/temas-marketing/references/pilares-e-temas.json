@@ -1,0 +1,45 @@
+{
+  "versao": "0.1-rascunho",
+  "aviso": "Sementes de tema, educativas e sem promessa de resultado. Cada tema precisa de revisão do profissional e de fonte antes de virar post. Escolha por afinidade com a sua prática e com as regras do CFO.",
+  "pilares": [
+    {"id": "prevencao", "nome": "Prevenção e higiene", "temas": [
+      "Escovação: tempo, técnica e quando trocar a escova", "Fio dental e escova interdental: por que não é opcional",
+      "Cárie: como ela começa e como evitar", "Flúor: para que serve e cuidados com crianças", "Língua saburrosa e mau hálito: o que a higiene resolve e quando investigar",
+      "Check-up periódico: o que é avaliado na revisão", "Alimentação e saúde da boca: açúcar, frequência e ácidos"]},
+    {"id": "dor-urgencia", "nome": "Dor e urgências", "temas": [
+      "Dor de dente: quando esperar e quando procurar atendimento", "Dente fraturado ou que caiu: o que fazer nas primeiras horas",
+      "Inchaço no rosto de origem dentária: por que não esperar", "Sensibilidade nos dentes: causas comuns e quando investigar",
+      "Sangramento na gengiva: sinal de alerta ou de escovação?", "Pós-operatório: sinais normais e sinais de alerta"]},
+    {"id": "procedimentos", "nome": "Entenda o procedimento", "temas": [
+      "Como é uma extração de siso: etapas, anestesia e recuperação", "Tratamento de canal: o que é e por que se faz", "Implante dentário: quem pode fazer e etapas gerais",
+      "Biópsia na boca: o que é, por que se faz e como funciona o resultado", "Restauração: quando trocar e quanto tempo costuma durar", "Limpeza e raspagem: qual a diferença"]},
+    {"id": "estetica-funcao", "nome": "Estética e função", "temas": [
+      "Clareamento: o que esperar, sensibilidade e cuidados", "Dentes amarelados: causas e o que o clareamento não resolve", "Facetas e coroas: diferenças gerais de indicação",
+      "Mordida e ranger de dentes: bruxismo e proteção", "Harmonia do sorriso: informação geral"]},
+    {"id": "gengiva", "nome": "Gengiva e periodontia", "temas": [
+      "Gengivite x periodontite: o que muda", "Mobilidade dos dentes: quando a gengiva está envolvida", "Tabagismo e gengiva: o que a literatura mostra",
+      "Manutenção periodontal: por que voltar a cada 3 a 6 meses quando indicado"]},
+    {"id": "crianca", "nome": "Saúde bucal infantil", "temas": [
+      "Primeira consulta do bebê: quando e por quê", "Chupeta, mamadeira e dedo: efeitos nos dentes", "Dentes de leite importam: por que cuidar",
+      "Selantes e prevenção em crianças: informação geral"]},
+    {"id": "saude-geral", "nome": "Boca e saúde geral", "temas": [
+      "Diabetes e saúde da boca: via de mão dupla", "Gestação e saúde bucal: mitos e cuidados", "Medicamentos e boca seca: o que observar",
+      "Antes de cirurgias gerais ou tratamentos: por que avisar o dentista", "Idosos: prótese, higiene e boca seca"]},
+    {"id": "lesoes", "nome": "Lesões e sinais de alerta na boca", "temas": [
+      "Ferida na boca que não cicatriza em 15 dias: quando procurar avaliação", "Manchas brancas e vermelhas: o que são e por que merecem avaliação",
+      "Autoexame da boca: como e com que frequência", "Tabaco, álcool e boca: fatores de risco conhecidos", "Aftas: o que são e quando investigar"]},
+    {"id": "mitos", "nome": "Mitos e verdades", "temas": [
+      "Mito: dente com cárie sempre dói", "Mito: gestante não pode ir ao dentista", "Mito: clareamento estraga o esmalte", "Mito: sangrou ao escovar, então pare de escovar",
+      "Mito: bicarbonato e carvão clareiam sem risco", "Mito: dente de leite não precisa tratar"]},
+    {"id": "consultorio", "nome": "Consultório e cuidado (institucional ético)", "temas": [
+      "Biossegurança: como esterilizamos os materiais", "Como funciona uma primeira consulta", "O que é um termo de consentimento e por que você assina",
+      "Por que o prontuário e as radiografias são guardados", "Como cuidamos da privacidade dos seus dados"]}
+  ],
+  "datas": [
+    {"data": "03-20", "nome": "Dia Mundial da Saúde Bucal", "fonte": "FDI", "confirmar": true},
+    {"data": "05-31", "nome": "Dia Mundial Sem Tabaco", "fonte": "OMS", "confirmar": true},
+    {"data": "10-25", "nome": "Dia do Cirurgião-Dentista", "fonte": "calendário nacional", "confirmar": true},
+    {"data": "11-14", "nome": "Dia Mundial do Diabetes", "fonte": "OMS/IDF", "confirmar": true}
+  ],
+  "formatos": ["Carrossel (até 4 slides)", "Reels curto", "Stories (sequência de 3)", "Foto única com legenda"]
+}

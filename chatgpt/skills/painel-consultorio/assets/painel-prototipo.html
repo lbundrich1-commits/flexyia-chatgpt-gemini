@@ -1,0 +1,385 @@
+<title>Painel do Consultório</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: app de uma coluna para celular; passos Escolher, Configurar, Revisar; barra de ação fixa embaixo. */
+:root{
+  --bg:#F2F6F7; --surface:#FFFFFF; --ink:#13222B; --muted:#586A74; --line:#D6E1E5;
+  --accent:#1B6E8C; --accent-ink:#FFFFFF; --tint:#DCEEF3; --pro:#7A5200; --pro-bg:#FBEFD6; --ok:#1C7248;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'Inter','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1519; --surface:#152026; --ink:#E6EEF1; --muted:#97A9B2; --line:#26353D;
+    --accent:#62B8D8; --accent-ink:#06161C; --tint:#173039; --pro:#F0C36A; --pro-bg:#33280E; --ok:#6CCB97;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1519; --surface:#152026; --ink:#E6EEF1; --muted:#97A9B2; --line:#26353D;
+  --accent:#62B8D8; --accent-ink:#06161C; --tint:#173039; --pro:#F0C36A; --pro-bg:#33280E; --ok:#6CCB97;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-block:0 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:640px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header.top{padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.brand h1{font-size:18px;line-height:1.1}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.badge{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;background:var(--tint);color:var(--accent);white-space:nowrap}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}
+.steps div{font-size:12px;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
+.steps div.on{color:var(--ink);border-color:var(--accent);font-weight:600}
+.steps div.done{border-color:var(--accent);opacity:.7}
+
+.intro{margin:18px 0 14px}
+.intro h2{font-size:26px;line-height:1.15}
+.intro p{color:var(--muted);margin:8px 0 0}
+
+.group{margin:22px 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.list{display:grid;gap:10px}
+.skill{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;text-align:left;width:100%;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.skill[aria-pressed="true"]{border-color:var(--accent);background:linear-gradient(0deg,var(--tint),var(--tint)) , var(--surface);background-blend-mode:normal}
+.skill .ic{width:40px;height:40px;border-radius:11px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.skill h3{font-size:16px;line-height:1.2}
+.skill p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.skill .tag{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--ok);font-weight:600}
+.check{width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line);display:grid;place-items:center;margin-top:2px;color:transparent;background:var(--surface)}
+.skill[aria-pressed="true"] .check{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.pro{margin-top:26px;border:1.5px dashed var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.pro h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.pro .tagpro{font-family:var(--font-body);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--pro-bg);color:var(--pro);padding:3px 8px;border-radius:99px}
+.pro ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--muted);font-size:14px}
+.pro li{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pro li span:last-child{font-size:12px;white-space:nowrap}
+
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.panel h3{font-size:20px}
+.panel .sub{color:var(--muted);margin:6px 0 0;font-size:14px}
+.sub-progress{font-size:12px;color:var(--muted);margin-top:16px;font-weight:600;letter-spacing:.04em}
+.field{margin-top:20px}
+.field>label,.field>.lbl{display:block;font-weight:600;font-size:14.5px}
+.help{color:var(--muted);font-size:13px;margin:3px 0 10px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:92px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 13px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:500}
+.chip[disabled]{opacity:.5;cursor:not-allowed}
+.opts{display:grid;gap:10px}
+.opts.cols{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;min-width:0}
+.opt[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--tint)}
+.opt[disabled]{opacity:.55;cursor:not-allowed}
+.opt b{font-size:14.5px}
+.opt span.d{color:var(--muted);font-size:13px}
+.sample{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;overflow-x:auto}
+.paper{aspect-ratio:3/2;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px;display:grid;align-content:start;gap:5px;max-width:100%}
+.paper i{display:block;height:4px;border-radius:2px;background:var(--line)}
+.paper .hd{height:5px;width:46%;background:var(--ink);opacity:.8}
+.k-faixa{padding:0}.k-faixa i{margin-inline:8px}.k-faixa .hd{width:100%;height:14px;border-radius:0;background:var(--accent);opacity:1;margin:0}
+.k-compacto .body{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.k-icones .hd{width:14px;height:14px;border-radius:50%;background:var(--tint);border:1.5px solid var(--accent);opacity:1}
+.k-limpo .hd{width:60%;margin-inline:auto;height:6px;background:var(--ink);opacity:.55}
+.k-limpo i{width:80%;margin-inline:auto}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.switch .knob{width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--surface);transition:transform .15s}
+.switch[aria-checked="true"] .knob{background:var(--accent)}
+.switch[aria-checked="true"] .knob::after{transform:translateX(18px)}
+.note{background:var(--tint);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:13.5px}
+
+.sum{display:grid;gap:10px;margin-top:14px}
+.sumcard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.sumcard .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sumcard h3{font-size:16px}
+.sumcard dl{margin:10px 0 0;display:grid;gap:6px;font-size:13.5px}
+.sumcard dt{color:var(--muted);font-size:12px}
+.sumcard dd{margin:0;overflow-wrap:anywhere}
+.link{background:none;border:0;color:var(--accent);font-weight:600;padding:6px 0;font-size:14px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .info{flex:1;font-size:13px;color:var(--muted);min-width:0}
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 16px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:99px;font-size:13.5px;z-index:9}
+.demo{font-size:12px;color:var(--muted);margin:22px 0 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5c-1.6-1.8-5-2-6.200.4-.9 1.800-.2 3.600.4 5.300.6 1.700.6 4.800 1.600 6.300.8 1.200 1.800.8 2.200-.5.400-1.200.5-2.600 2-2.600s1.600 1.400 2 2.600c.4 1.300 1.400 1.700 2.200.5 1-1.500 1-4.600 1.600-6.300.6-1.700 1.300-3.500.4-5.300C17 4.500 13.600 4.700 12 6.500z"/></svg></div>
+      <div><h1>Painel do Consultório</h1><small>Kit odontológico gratuito</small></div>
+    </div>
+    <span class="badge">Protótipo</span>
+  </header>
+  <nav class="steps" id="steps" aria-label="Etapas"></nav>
+  <main id="main"></main>
+  <p class="demo">Protótipo para validar o desenho. Nada é instalado nem enviado.</p>
+</div>
+<div class="bar"><div class="in" id="bar"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+var IC={
+ docs:'M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6',
+ evol:'M4 20h4L18 10l-4-4L4 16z M13 7l4 4',
+ cartas:'M3 6h18v12H3z M3 7l9 6 9-6',
+ termos:'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z M9 12l2 2 4-4',
+ retorno:'M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7 M10 20a2 2 0 0 0 4 0',
+ gestao:'M4 4h16v16H4z M4 10h16 M10 4v16',
+ material:'M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8',
+ visib:'M4 20V10 M10 20V4 M16 20v-8 M22 20H2'
+};
+function icon(k,s){return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[k]+'"/></svg>';}
+var CHECK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+
+/* Campos: type multi|single|paper|sample|toggle|text|note ; opts = [valor, rótulo, descrição/amostra] */
+var PROFILE={id:'perfil',nome:'Seus dados',desc:'Aparecem no cabeçalho e no rodapé dos documentos. Ficam só no seu perfil.',fields:[
+ {k:'nome',type:'text',label:'Nome completo',ph:'Dra. Ana Souza'},
+ {k:'registro',type:'text',label:'CRO-UF e número',ph:'CRO-SP 00000'},
+ {k:'especialidade',type:'text',label:'Especialidade registrada',ph:'Cirurgiã-dentista'},
+ {k:'endereco',type:'text',label:'Endereço do consultório',ph:'Rua, número, cidade'},
+ {k:'telefone',type:'text',label:'Telefone ou WhatsApp profissional',ph:'(00) 00000-0000'}
+]};
+var SKILLS=[
+ {id:'docs',grupo:'Documentos',nome:'Documentos clínicos',desc:'Ditado vira PDF: solicitação de exames, receitas, atestados, relatórios e encaminhamentos.',tag:'Inclui conferência automática das receitas',fields:[
+  {k:'tipos',type:'multi',label:'Quais documentos você usa?',def:['exame','simples','especial','atestado','relatorio','encaminhamento'],opts:[['exame','Solicitação de exames'],['simples','Receita simples'],['especial','Receita de controle especial (2 vias)'],['atestado','Atestado'],['relatorio','Relatório'],['encaminhamento','Encaminhamento']]},
+  {k:'blocos',type:'multi',label:'Blocos de exames prontos',help:'A escolha dos exames é individualizada, paciente a paciente. Os blocos são atalhos de pedido, não protocolos.',def:['preop1','preop2'],opts:[['preop1','Pré-operatório, básico'],['preop2','Pré-operatório, avançado'],['renal','Função renal'],['hepatica','Função hepática']]},
+  {k:'papel',type:'paper',label:'Modelo dos documentos (vale para todos)',def:'simples',opts:[['simples','Modelo 1, Clássico','Cabeçalho à esquerda, assinatura centralizada'],['limpo','Modelo 2, Elegante','Letra serifada, cabeçalho centralizado'],['faixa','Modelo 3, Moderno','Faixa lateral colorida, título destacado']]},
+  {k:'conf',type:'single',label:'Conferência automática das receitas',help:'Confere dose, frequência, duração e quantidade. A decisão é sempre sua.',def:'confirmar',opts:[['aviso','Só avisar','Mostra o alerta e segue'],['confirmar','Avisar e pedir confirmação','Pergunta antes de gerar o PDF']]}
+ ]},
+ {id:'evol',grupo:'Documentos',nome:'Evoluções clínicas',desc:'Ditado vira evolução pronta para copiar e colar no prontuário.',fields:[
+  {k:'estilo',type:'sample',label:'Qual estilo de evolução?',help:'Os textos abaixo são só o formato, sem conteúdo clínico.',def:'sub',opts:[
+   ['sub','SUB. / OBJ. / COND.','SUB.\n[queixa, histórico]\n\nOBJ.\n[exame, procedimento]\n\nCOND.\n[orientações, prescrição]'],
+   ['soap','SOAP','S: [relato do paciente]\nO: [achados e exames]\nA: [avaliação]\nP: [plano e condutas]'],
+   ['narr','Narrativo','Paciente [idade] comparece com [queixa]. Ao exame, [achados]. Realizado [procedimento]. Orientado quanto a [condutas].']]},
+  {k:'meu',type:'toggle',label:'Prefiro descrever ou colar o modelo que eu já uso',def:false},{k:'tipos',type:'multi',label:'Títulos de atendimento no início da evolução',def:['prim','ret','proc','urg'],opts:[['prim','Primeira consulta'],['ret','Retorno'],['proc','Procedimento'],['urg','Urgência'],['outro','Outro (o que houve)']]},
+  {k:'destino',type:'single',label:'Onde registrar as evoluções e os documentos?',help:'Ficam juntos no mesmo lugar. Dá para trocar depois.',def:'drive',opts:[['drive','Pasta no Google Drive','Um arquivo por atendimento'],['pc','Pasta no computador','Em breve','off'],['colar','Só copiar e colar','Sem guardar cópia'],['sistema','Enviar para o meu sistema','Você diz qual sistema usa e como o texto entra']]},{k:'historico',type:'toggle',label:'Ver o histórico do paciente antes da consulta',def:true}
+ ]},
+ {id:'cartas',grupo:'Documentos',nome:'Cartas e atestados',desc:'Carta pós-operatória e atestados em PDF, com texto ajustável por ditado.',fields:[
+  {k:'docs',type:'multi',label:'Quais modelos ativar?',def:['pos1','pos2','comp','cir','acomp'],opts:[['pos1','Carta pós-operatória simples'],['pos2','Carta pós-operatória complexa'],['comp','Atestado de comparecimento'],['cir','Atestado cirúrgico'],['acomp','Atestado de acompanhante']]},
+  {k:'estilo',type:'paper',label:'Visual das cartas',def:'icones',opts:[['icones','Ícones em linha','Cada orientação com seu ícone'],['limpo','Texto limpo','Só tipografia, sem ícones'],['faixa','Faixa colorida','Faixa no topo da carta']]}
+ ]},
+ {id:'termos',grupo:'Documentos',nome:'Termos de consentimento',desc:'Termos por procedimento, prontos para o paciente ler e assinar.',fields:[
+  {k:'proc',type:'multi',label:'Para quais procedimentos?',def:['exo','bio','img'],opts:[['exo','Exodontia'],['incl','Dente incluso'],['bio','Biópsia'],['imp','Implante'],['endo','Endodontia'],['perio','Tratamento periodontal'],['img','Uso de imagens e dados (LGPD)']]},
+  {k:'n',type:'note',text:'Texto jurídico: recomendamos revisão por um profissional antes de usar com pacientes.'}
+ ]},
+ {id:'retorno',grupo:'Rotina',nome:'Lembretes de retorno',desc:'Mensagens prontas de retorno e confirmação, para você enviar.',fields:[
+  {k:'int',type:'multi',label:'Prazos de retorno que você usa',def:['7d','30d','6m'],opts:[['7d','7 dias'],['15d','15 dias'],['30d','30 dias'],['3m','3 meses'],['6m','6 meses'],['1a','1 ano']]},
+  {k:'tom',type:'single',label:'Tom da mensagem',def:'acolhedor',opts:[['formal','Formal','Direto e profissional'],['acolhedor','Acolhedor','Próximo, sem perder o respeito']]},
+  {k:'n',type:'note',text:'A skill escreve a mensagem e você envia. Nada é enviado sozinho.'}
+ ]},
+ {id:'gestao',grupo:'Rotina',nome:'Gestão clínica por voz',desc:'Registre atendimentos, biópsias e pendências falando no celular. Tudo vai para uma planilha sua.',fields:[
+  {k:'onde',type:'single',label:'Onde guardar seus registros?',def:'drive',opts:[['drive','Google Drive','Planilha criada na sua conta'],['pc','Este computador','Em breve','off']]},
+  {k:'abas',type:'multi',label:'O que registrar?',def:['atend','bio','pend'],opts:[['atend','Atendimentos'],['bio','Biópsias e laudos'],['pend','Pendências clínicas'],['fin','Financeiro do consultório']]},
+  {k:'laudo',type:'single',label:'Cobrar laudos de biópsia com',def:'10-14',opts:[['7-14','7 e 14 dias'],['10-14','10 e 14 dias'],['15-30','15 e 30 dias']]},
+  {k:'resumo',type:'toggle',label:'Resumo do dia ao final do expediente',def:true}
+ ]},
+ {id:'material',grupo:'Rotina',nome:'Controle de materiais',desc:'Estoque por voz ou foto da nota, com alerta de mínimo e de validade.',fields:[
+  {k:'cat',type:'multi',label:'Categorias que você controla',def:['anest','sut','desc','epi'],opts:[['anest','Anestésicos'],['sut','Suturas'],['desc','Descartáveis'],['epi','EPI'],['bio','Biópsia'],['rest','Restauradores'],['cir','Cirúrgicos']]},
+  {k:'val',type:'single',label:'Avisar vencimentos com',def:'60',opts:[['30','30 dias'],['60','60 dias'],['90','90 dias']]},
+  {k:'kits',type:'toggle',label:'Baixa automática por procedimento (kits)',def:true}
+ ]},
+ {id:'visib',grupo:'Marketing',nome:'Relatório de visibilidade',desc:'Relatório mensal de Instagram e Facebook, com gráficos e comparação com o mês anterior.',fields:[
+  {k:'redes',type:'multi',label:'Quais redes?',def:['ig','fb'],opts:[['ig','Instagram'],['fb','Facebook']]},
+  {k:'fonte',type:'single',label:'De onde vêm os números?',def:'meta',opts:[['meta','Arquivos do Meta Business Suite','Gratuito: você envia os arquivos exportados'],['super','Supermetrics','Pago e automático']]},
+  {k:'dia',type:'single',label:'Gerar todo dia',def:'1',opts:[['1','1'],['5','5'],['15','15']]}
+ ]}
+];
+var PRO=[['Análise de radiografia panorâmica e tomografia','Em breve'],['Seletor visual de exames, por tema clínico','Em breve']];
+var STEPNAMES=['Escolher','Configurar','Revisar'];
+
+var S={step:0,sub:0,sel:{},cfg:{},prof:{}};
+try{var raw=localStorage.getItem('painel-consultorio-v1');if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){Object.keys(p).forEach(function(k){if(k!=='__proto__'&&k!=='constructor'&&k!=='prototype')S[k]=p[k]});}}}catch(e){}
+function save(){try{localStorage.setItem('painel-consultorio-v1',JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function sk(id){return SKILLS.filter(function(s){return s.id===id;})[0];}
+function chosen(){return SKILLS.filter(function(s){return S.sel[s.id];});}
+function list(){return [PROFILE].concat(chosen());}
+function getv(sid,f){var c=S.cfg[sid];if(c&&c[f.k]!==undefined)return c[f.k];return f.def!==undefined?f.def:(f.type==='multi'?[]:'');}
+function setv(sid,k,v){S.cfg[sid]=S.cfg[sid]||{};S.cfg[sid][k]=v;save();}
+function lab(f,v){var o=(f.opts||[]).filter(function(x){return x[0]===v;})[0];return o?o[1]:v;}
+
+function paper(kind){
+  var lines='<i></i><i></i><i></i><i></i>';
+  var body=kind==='compacto'?'<div class="body">'+lines+lines+'</div>':lines;
+  return '<div class="paper k-'+kind+'"><i class="hd"></i>'+body+'</div>';
+}
+
+function renderSteps(){
+  document.getElementById('steps').innerHTML=STEPNAMES.map(function(n,i){
+    return '<div class="'+(i===S.step?'on':(i<S.step?'done':''))+'">'+(i+1)+'. '+n+'</div>';
+  }).join('');
+}
+
+function viewChoose(){
+  var groups=['Documentos','Rotina','Marketing'];
+  var h='<div class="intro"><h2>Escolha o que entra no seu consultório</h2><p>Marque as skills que quer usar. Em seguida, você responde algumas perguntas sobre cada uma. Dá para mudar tudo depois.</p></div>';
+  groups.forEach(function(g){
+    h+='<div class="group">'+g+'</div><div class="list">';
+    SKILLS.filter(function(s){return s.grupo===g;}).forEach(function(s){
+      var on=!!S.sel[s.id];
+      h+='<button class="skill" data-act="toggle" data-id="'+s.id+'" aria-pressed="'+on+'"><span class="ic">'+icon(s.id)+'</span><span><h3>'+esc(s.nome)+'</h3><p>'+esc(s.desc)+'</p>'+(s.tag?'<span class="tag">'+esc(s.tag)+'</span>':'')+'</span><span class="check">'+CHECK+'</span></button>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="pro"><h3>Na versão Pro <span class="tagpro">Pro</span></h3><ul>'+PRO.map(function(p){return '<li><span>'+esc(p[0])+'</span><span>'+p[1]+'</span></li>';}).join('')+'</ul></div>';
+  return h;
+}
+
+function viewField(sid,f){
+  var id='f-'+sid+'-'+f.k, v=getv(sid,f), h='<div class="field">';
+  if(f.type==='note')return '<div class="field"><div class="note">'+esc(f.text)+'</div></div>';
+  if(f.type==='text'){
+    return h+'<label for="'+id+'">'+esc(f.label)+'</label><input type="text" id="'+id+'" data-act="text" data-sid="'+sid+'" data-k="'+f.k+'" value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'" autocomplete="off"></div>';
+  }
+  if(f.type==='toggle'){
+    return h+'<button class="switch" id="'+id+'" data-act="tog" data-sid="'+sid+'" data-k="'+f.k+'" role="switch" aria-checked="'+(!!v)+'"><span>'+esc(f.label)+'</span><span class="knob"></span></button></div>';
+  }
+  h+='<div class="lbl">'+esc(f.label)+'</div>'+(f.help?'<div class="help">'+esc(f.help)+'</div>':'<div style="height:8px"></div>');
+  if(f.type==='multi'){
+    h+='<div class="chips">'+f.opts.map(function(o){
+      var on=(v||[]).indexOf(o[0])>-1;
+      return '<button class="chip" data-act="multi" data-sid="'+sid+'" data-k="'+f.k+'" data-v="'+o[0]+'" aria-pressed="'+on+'">'+esc(o[1])+'</button>';
+    }).join('')+'</div>';
+  } else if(f.type==='single'){
+    var short=f.opts.every(function(o){return !o[2];});
+    if(short){
+      h+='<div class="chips">'+f.opts.map(function(o){return '<button class="chip" data-act="single" data-sid="'+sid+'" data-k="'+f.k+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+esc(o[1])+'</button>';}).join('')+'</div>';
+    } else {
+      h+='<div class="opts">'+f.opts.map(function(o){
+        var off=o[3]==='off';
+        return '<button class="opt" data-act="single" data-sid="'+sid+'" data-k="'+f.k+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'"'+(off?' disabled':'')+'><b>'+esc(o[1])+'</b><span class="d">'+esc(o[2]||'')+'</span></button>';
+      }).join('')+'</div>';
+    }
+  } else if(f.type==='paper'){
+    h+='<div class="opts cols">'+f.opts.map(function(o){
+      return '<button class="opt" data-act="single" data-sid="'+sid+'" data-k="'+f.k+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'">'+paper(o[0])+'<b>'+esc(o[1])+'</b><span class="d">'+esc(o[2])+'</span></button>';
+    }).join('')+'</div>';
+  } else if(f.type==='sample'){
+    h+='<div class="opts">'+f.opts.map(function(o){
+      return '<button class="opt" data-act="single" data-sid="'+sid+'" data-k="'+f.k+'" data-v="'+o[0]+'" aria-pressed="'+(v===o[0])+'"><b>'+esc(o[1])+'</b><pre class="sample">'+esc(o[2])+'</pre></button>';
+    }).join('')+'</div>';
+  }
+  return h+'</div>';
+}
+
+function viewConfig(){
+  var L=list(); if(S.sub>=L.length)S.sub=L.length-1;
+  var s=L[S.sub];
+  var h='<div class="sub-progress">'+(S.sub+1)+' DE '+L.length+'</div><div class="panel"><h3>'+esc(s.nome)+'</h3><p class="sub">'+esc(s.desc)+'</p>';
+  s.fields.forEach(function(f){h+=viewField(s.id,f);});
+  return h+'</div>';
+}
+
+function summaryOf(s){
+  var rows=[];
+  s.fields.forEach(function(f){
+    if(f.type==='note')return;
+    var v=getv(s.id,f),t;
+    if(f.type==='multi')t=(v&&v.length)?v.map(function(x){return lab(f,x);}).join(', '):'Nenhum';
+    else if(f.type==='toggle')t=v?'Sim':'Não';
+    else if(f.type==='text')t=v||'Em branco';
+    else t=lab(f,v);
+    rows.push([f.label,t]);
+  });
+  return rows;
+}
+
+function viewReview(){
+  var cs=chosen();
+  var h='<div class="intro"><h2>Tudo certo?</h2><p>'+cs.length+(cs.length===1?' skill escolhida.':' skills escolhidas.')+' Toque em Editar para mudar qualquer resposta.</p></div><div class="sum">';
+  [PROFILE].concat(cs).forEach(function(s,i){
+    h+='<div class="sumcard"><div class="row"><h3>'+esc(s.nome)+'</h3><button class="link" data-act="edit" data-i="'+i+'">Editar</button></div><dl>';
+    summaryOf(s).forEach(function(r){h+='<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>';});
+    h+='</dl></div>';
+  });
+  h+='</div><div class="panel"><h3>Pedir uma mudança</h3><p class="sub">Escreva o que quer ajustar em qualquer skill. Você copia o pedido e envia ao Claude. A voz entra numa próxima versão.</p><div class="field"><label for="pedido">Seu pedido</label><textarea id="pedido" data-act="pedido" placeholder="Ex.: na carta pós-operatória simples, acrescentar orientação sobre canudo">'+esc(S.pedido||'')+'</textarea></div><div class="field"><button class="btn" data-act="copyPedido">Copiar pedido</button></div></div>';
+  return h;
+}
+
+function render(){
+  renderSteps();
+  var m=document.getElementById('main'),b=document.getElementById('bar');
+  var n=chosen().length;
+  if(S.step===0){
+    m.innerHTML=viewChoose();
+    b.innerHTML='<div class="info">'+(n?n+(n===1?' skill escolhida':' skills escolhidas'):'Nenhuma escolhida ainda')+'</div><button class="btn" data-act="all">'+(n===SKILLS.length?'Limpar':'Marcar todas')+'</button><button class="btn primary" data-act="next"'+(n?'':' disabled')+'>Continuar</button>';
+  } else if(S.step===1){
+    m.innerHTML=viewConfig();
+    var last=S.sub>=list().length-1;
+    b.innerHTML='<button class="btn" data-act="back">Voltar</button><div class="info"></div><button class="btn primary" data-act="next">'+(last?'Revisar':'Continuar')+'</button>';
+  } else {
+    m.innerHTML=viewReview();
+    b.innerHTML='<button class="btn" data-act="back">Voltar</button><div class="info"></div><button class="btn primary" data-act="copyAll">Copiar configuração</button>';
+  }
+  save();
+}
+
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){el.hidden=true;},2200);}
+function copy(text,msg){
+  function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);toast(ok?msg:'Não foi possível copiar. Selecione o texto manualmente.');}
+  try{navigator.clipboard.writeText(text).then(function(){toast(msg);},fb);}catch(e){fb();}
+}
+function configText(){
+  var t='CONFIGURAÇÃO DO PAINEL DO CONSULTÓRIO\n';
+  [PROFILE].concat(chosen()).forEach(function(s){
+    t+='\n['+s.nome+']\n';
+    summaryOf(s).forEach(function(r){t+='- '+r[0]+': '+r[1]+'\n';});
+  });
+  return t;
+}
+
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]'); if(!el||el.disabled)return;
+  var a=el.getAttribute('data-act');
+  if(a==='toggle'){var id=el.getAttribute('data-id');S.sel[id]=!S.sel[id];render();}
+  else if(a==='all'){var all=chosen().length===SKILLS.length;SKILLS.forEach(function(s){S.sel[s.id]=!all;});render();}
+  else if(a==='next'){
+    if(S.step===0){S.step=1;S.sub=0;}
+    else if(S.step===1){if(S.sub<list().length-1)S.sub++;else S.step=2;}
+    render();window.scrollTo(0,0);
+  } else if(a==='back'){
+    if(S.step===2){S.step=1;S.sub=list().length-1;}
+    else if(S.step===1){if(S.sub>0)S.sub--;else S.step=0;}
+    render();window.scrollTo(0,0);
+  } else if(a==='edit'){S.step=1;S.sub=parseInt(el.getAttribute('data-i'),10);render();window.scrollTo(0,0);}
+  else if(a==='multi'){
+    var sid=el.getAttribute('data-sid'),k=el.getAttribute('data-k'),v=el.getAttribute('data-v');
+    var f=(sid==='perfil'?PROFILE:sk(sid)).fields.filter(function(x){return x.k===k;})[0];
+    var cur=(getv(sid,f)||[]).slice(),i=cur.indexOf(v);
+    if(i>-1)cur.splice(i,1);else cur.push(v);
+    setv(sid,k,cur);render();
+  } else if(a==='single'){setv(el.getAttribute('data-sid'),el.getAttribute('data-k'),el.getAttribute('data-v'));render();}
+  else if(a==='tog'){
+    var sid2=el.getAttribute('data-sid'),k2=el.getAttribute('data-k');
+    var f2=sk(sid2).fields.filter(function(x){return x.k===k2;})[0];
+    setv(sid2,k2,!getv(sid2,f2));render();
+  } else if(a==='copyAll'){copy(configText(),'Configuração copiada');}
+  else if(a==='copyPedido'){var p=(S.pedido||'').trim();if(!p){toast('Escreva o pedido primeiro');return;}copy('PEDIDO DE MUDANÇA NO PAINEL DO CONSULTÓRIO\n'+p,'Pedido copiado');}
+});
+document.addEventListener('input',function(e){
+  var el=e.target,a=el.getAttribute&&el.getAttribute('data-act');
+  if(a==='text'){setv(el.getAttribute('data-sid'),el.getAttribute('data-k'),el.value);}
+  else if(a==='pedido'){S.pedido=el.value;save();}
+});
+render();
+})();
+</script>

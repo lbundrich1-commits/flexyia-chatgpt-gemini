@@ -1,0 +1,14 @@
+{
+  "skill": "cartas-pos-operatorias",
+  "titulo": "Cartas pós-operatórias",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "cartas", "tipo": "multi", "rotulo": "Quais cartas você quer ter à mão?",
+     "opcoes": [["simples", "Procedimentos menores (carta simples)"], ["cirurgica-maior", "Cirurgias maiores (carta completa)"], ["exodontia", "Extração de dente"], ["siso", "Extração de siso"], ["implante", "Implante"], ["biopsia", "Biópsia"], ["endodontico", "Tratamento de canal"], ["cirurgico-endodontico", "Cirurgia endodôntica"], ["restaurador", "Restaurações"], ["preparo-protetico", "Preparo para prótese em dentes vitais"], ["clareamento", "Clareamento"], ["toxina", "Toxina botulínica"], ["preenchimento", "Preenchimento"], ["toxina-preenchimento", "Toxina botulínica e preenchimento"]]},
+    {"id": "layout", "tipo": "single", "rotulo": "Layout (o mesmo dos seus documentos)",
+     "opcoes": [["1", "Modelo 1, Clássico"], ["2", "Modelo 2, Elegante"], ["3", "Modelo 3, Moderno"]]},
+    {"id": "emergencia", "tipo": "texto", "rotulo": "Telefone de emergência do consultório (opcional)"},
+    {"id": "samu", "tipo": "single", "rotulo": "Mostrar o SAMU (192) nos contatos?", "opcoes": [["sim", "Sim"], ["nao", "Não"]], "padrao": "sim"},
+    {"id": "mensagem", "tipo": "single", "rotulo": "Gerar também uma mensagem curta para enviar ao paciente?", "opcoes": [["sim", "Sim"], ["nao", "Não"]], "padrao": "sim"}
+  ]
+}

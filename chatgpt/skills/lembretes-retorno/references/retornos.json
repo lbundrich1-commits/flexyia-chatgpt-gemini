@@ -1,0 +1,38 @@
+{
+  "versao": "0.1-rascunho",
+  "aviso": "Intervalos de uso comum, sugeridos como ponto de partida. Variam por caso, por protocolo e por especialidade; o profissional define e edita. Nada aqui é protocolo oficial. Itens com 'definir' pedem o prazo ao profissional.",
+  "protocolos": [
+    {"id": "exodontia", "nome": "Extração de dente", "retornos": [{"rotulo": "Revisão pós-operatória", "dias": 7, "motivo": "revisão da cicatrização e, se houver pontos, remoção"}]},
+    {"id": "terceiros-molares", "nome": "Extração de siso", "retornos": [{"rotulo": "Revisão pós-operatória", "dias": 7, "motivo": "revisão da cicatrização e remoção dos pontos"}]},
+    {"id": "implante", "nome": "Implante", "retornos": [
+      {"rotulo": "Revisão pós-operatória", "dias": 7, "motivo": "revisão da cicatrização e remoção dos pontos"},
+      {"rotulo": "Controle da integração", "dias": null, "motivo": "avaliação para seguir à prótese; prazo a definir pelo profissional"}]},
+    {"id": "biopsia", "nome": "Biópsia", "retornos": [
+      {"rotulo": "Revisão e pontos", "dias": 7, "motivo": "revisão da cicatrização e remoção dos pontos"},
+      {"rotulo": "Resultado do laudo", "dias": 14, "motivo": "conferir o laudo e conversar sobre o resultado"}]},
+    {"id": "endodontia", "nome": "Tratamento de canal", "retornos": [
+      {"rotulo": "Próxima sessão", "dias": null, "motivo": "continuidade do tratamento; prazo a definir"},
+      {"rotulo": "Controle clínico e radiográfico", "dias": 180, "motivo": "avaliar a cicatrização"},
+      {"rotulo": "Controle de 1 ano", "dias": 365, "motivo": "avaliar a cicatrização"}]},
+    {"id": "restaurador", "nome": "Restauração", "retornos": [{"rotulo": "Revisão", "dias": 180, "motivo": "revisão da restauração e prevenção"}]},
+    {"id": "protese", "nome": "Prótese fixa", "retornos": [
+      {"rotulo": "Próxima etapa", "dias": null, "motivo": "prova, instalação ou ajuste; prazo a definir"},
+      {"rotulo": "Revisão pós-instalação", "dias": 30, "motivo": "ajuste de mordida e avaliação da gengiva"}]},
+    {"id": "clareamento", "nome": "Clareamento", "retornos": [{"rotulo": "Avaliação do resultado", "dias": 14, "motivo": "avaliar cor e sensibilidade"}]},
+    {"id": "periodontia", "nome": "Tratamento periodontal", "retornos": [
+      {"rotulo": "Reavaliação", "dias": 30, "motivo": "reavaliar a resposta da gengiva"},
+      {"rotulo": "Manutenção periodontal", "dias": 90, "motivo": "manutenção e controle de placa"}]},
+    {"id": "manutencao", "nome": "Revisão e limpeza preventiva", "retornos": [{"rotulo": "Revisão preventiva", "dias": 180, "motivo": "revisão e limpeza"}]},
+    {"id": "ortodontia", "nome": "Ortodontia (manutenção)", "retornos": [{"rotulo": "Manutenção do aparelho", "dias": 30, "motivo": "ajuste e controle"}]},
+    {"id": "toxina", "nome": "Toxina botulínica", "retornos": [{"rotulo": "Avaliação do efeito", "dias": 15, "motivo": "avaliar o resultado e, se necessário, retoque"}]},
+    {"id": "preenchimento", "nome": "Preenchimento", "retornos": [{"rotulo": "Avaliação do resultado", "dias": 15, "motivo": "avaliar o resultado após a redução do inchaço"}]},
+    {"id": "fotobiomodulacao", "nome": "Fotobiomodulação (sessões)", "retornos": [{"rotulo": "Próxima sessão", "dias": null, "motivo": "continuidade das sessões; intervalo a definir"}]},
+    {"id": "personalizado", "nome": "Outro (o profissional informa)", "retornos": []}
+  ],
+  "mensagens": {
+    "lembrete": "Olá, {nome}! Aqui é do consultório da {dentista}. Passando para lembrar da sua consulta de {motivo} no dia {data}, às {hora}. Pode confirmar presença? Se precisar remarcar, é só responder esta mensagem.",
+    "convite": "Olá, {nome}! Aqui é do consultório da {dentista}. Está na hora do seu retorno ({motivo}), previsto para a semana de {data}. Quer que eu reserve um horário para você?",
+    "faltou": "Olá, {nome}! Aqui é do consultório da {dentista}. Sentimos a sua falta na consulta de {data}. Está tudo bem? Podemos remarcar quando for melhor para você.",
+    "aviso": "Mensagem pronta para copiar. A skill não envia nada: quem envia é o profissional."
+  }
+}

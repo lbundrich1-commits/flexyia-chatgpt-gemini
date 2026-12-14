@@ -1,0 +1,11 @@
+{
+  "skill": "termos-consentimento",
+  "titulo": "Termos de consentimento",
+  "publico": ["cirurgiao-dentista"],
+  "perguntas": [
+    {"id": "termos", "tipo": "multi", "rotulo": "Quais termos você usa?",
+     "opcoes": [["geral", "Termo geral (modelo do CFO)"], ["exodontia", "Extração de dente"], ["terceiros-molares", "Extração de siso"], ["implante", "Implante"], ["endodontia", "Canal"], ["biopsia", "Biópsia"], ["restaurador", "Restauração"], ["protese", "Prótese fixa"], ["clareamento", "Clareamento"], ["periodontia", "Periodontia"], ["ortodontia", "Ortodontia"], ["toxina", "Toxina botulínica"], ["preenchimento", "Preenchimento"], ["imagem-dados", "Autorização de imagem e dados"], ["escaneamento", "Autorização de escaneamento e envio ao laboratório"], ["recusa", "Recusa de tratamento"]]},
+    {"id": "modo", "tipo": "single", "rotulo": "Itens 2 a 8 saem:", "opcoes": [["preenchido", "Preenchidos com o texto-base (para revisar)"], ["em_branco", "Em branco, para escrever à mão"]], "padrao": "preenchido"}
+  ],
+  "perfil_profissional": ["nome", "titulo", "registro", "especialidade", "endereco", "cidade_uf", "contato"]
+}
